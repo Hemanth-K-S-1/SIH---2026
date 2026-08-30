@@ -1,6 +1,6 @@
 {
   "type": "FeatureCollection",
-  "generated_at_utc": "2026-08-30T05:19:33.713344+00:00",
+  "generated_at_utc": "2026-08-30T10:46:17.347045+00:00",
   "generator": "Himalayan Shield AI - Member 2 Satellite/GIS pipeline",
   "features": [
     {
@@ -8,16 +8,16 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          85.64016,
-          27.94631
+          69.987,
+          35.795
         ]
       },
       "properties": {
-        "lake_id": "SYN_001",
-        "lake_name": "Uttarakhand Glacial Lake 1",
-        "region": "Uttarakhand",
-        "lake_area_m2": 204773.6,
-        "data_mode": "SYNTHETIC"
+        "lake_id": "GL069987E35795N",
+        "lake_name": "Glacial Lake GL069987E35795N",
+        "region": "Hindu Kush",
+        "lake_area_m2": 45000.0,
+        "data_mode": "REAL"
       }
     },
     {
@@ -25,16 +25,16 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          84.79709,
-          33.26001
+          70.864,
+          35.497
         ]
       },
       "properties": {
-        "lake_id": "SYN_002",
-        "lake_name": "Nepal Glacial Lake 2",
-        "region": "Nepal Border Tract",
-        "lake_area_m2": 82810.3,
-        "data_mode": "SYNTHETIC"
+        "lake_id": "GL070864E35497N",
+        "lake_name": "Glacial Lake GL070864E35497N",
+        "region": "Hindu Kush",
+        "lake_area_m2": 112000.0,
+        "data_mode": "REAL"
       }
     },
     {
@@ -42,16 +42,16 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          76.38736,
-          30.58634
+          70.79,
+          35.53
         ]
       },
       "properties": {
-        "lake_id": "SYN_003",
-        "lake_name": "Uttarakhand Glacial Lake 3",
-        "region": "Uttarakhand",
-        "lake_area_m2": 213231.5,
-        "data_mode": "SYNTHETIC"
+        "lake_id": "GL070790E35530N",
+        "lake_name": "Glacial Lake GL070790E35530N",
+        "region": "Hindu Kush",
+        "lake_area_m2": 77000.0,
+        "data_mode": "REAL"
       }
     },
     {
@@ -59,16 +59,16 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          83.29619,
-          32.11716
+          86.412,
+          27.912
         ]
       },
       "properties": {
-        "lake_id": "SYN_004",
-        "lake_name": "Ladakh Glacial Lake 4",
-        "region": "Ladakh",
-        "lake_area_m2": 586646.6,
-        "data_mode": "SYNTHETIC"
+        "lake_id": "GL086412E27912N",
+        "lake_name": "Glacial Lake GL086412E27912N",
+        "region": "Nepal Himalaya",
+        "lake_area_m2": 203000.0,
+        "data_mode": "REAL"
       }
     },
     {
@@ -76,237 +76,16 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          78.86573,
-          31.632
+          79.211,
+          31.005
         ]
       },
       "properties": {
-        "lake_id": "SYN_005",
-        "lake_name": "Nepal Glacial Lake 5",
-        "region": "Nepal Border Tract",
-        "lake_area_m2": 253980.7,
-        "data_mode": "SYNTHETIC"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          85.8645,
-          34.38905
-        ]
-      },
-      "properties": {
-        "lake_id": "SYN_006",
-        "lake_name": "Uttarakhand Glacial Lake 6",
-        "region": "Uttarakhand",
-        "lake_area_m2": 629834.8,
-        "data_mode": "SYNTHETIC"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.02123,
-          29.89213
-        ]
-      },
-      "properties": {
-        "lake_id": "SYN_007",
-        "lake_name": "Sikkim Glacial Lake 7",
-        "region": "Sikkim",
-        "lake_area_m2": 96478.2,
-        "data_mode": "SYNTHETIC"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          80.66673,
-          30.22938
-        ]
-      },
-      "properties": {
-        "lake_id": "SYN_008",
-        "lake_name": "Sikkim Glacial Lake 8",
-        "region": "Sikkim",
-        "lake_area_m2": 545334.8,
-        "data_mode": "SYNTHETIC"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          85.48651,
-          33.86059
-        ]
-      },
-      "properties": {
-        "lake_id": "SYN_009",
-        "lake_name": "Nepal Glacial Lake 9",
-        "region": "Nepal Border Tract",
-        "lake_area_m2": 116719.4,
-        "data_mode": "SYNTHETIC"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          77.0244,
-          34.83951
-        ]
-      },
-      "properties": {
-        "lake_id": "SYN_010",
-        "lake_name": "Sikkim Glacial Lake 10",
-        "region": "Sikkim",
-        "lake_area_m2": 747317.2,
-        "data_mode": "SYNTHETIC"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          87.20219,
-          32.25742
-        ]
-      },
-      "properties": {
-        "lake_id": "SYN_011",
-        "lake_name": "Nepal Glacial Lake 11",
-        "region": "Nepal Border Tract",
-        "lake_area_m2": 177098.3,
-        "data_mode": "SYNTHETIC"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          84.59642,
-          27.59122
-        ]
-      },
-      "properties": {
-        "lake_id": "SYN_012",
-        "lake_name": "Sikkim Glacial Lake 12",
-        "region": "Sikkim",
-        "lake_area_m2": 886773.3,
-        "data_mode": "SYNTHETIC"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          87.26429,
-          34.2702
-        ]
-      },
-      "properties": {
-        "lake_id": "SYN_013",
-        "lake_name": "Arunachal Glacial Lake 13",
-        "region": "Arunachal Pradesh",
-        "lake_area_m2": 253786.4,
-        "data_mode": "SYNTHETIC"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          80.74282,
-          32.40332
-        ]
-      },
-      "properties": {
-        "lake_id": "SYN_014",
-        "lake_name": "Sikkim Glacial Lake 14",
-        "region": "Sikkim",
-        "lake_area_m2": 322967.3,
-        "data_mode": "SYNTHETIC"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          85.12366,
-          32.69649
-        ]
-      },
-      "properties": {
-        "lake_id": "SYN_015",
-        "lake_name": "Ladakh Glacial Lake 15",
-        "region": "Ladakh",
-        "lake_area_m2": 584991.7,
-        "data_mode": "SYNTHETIC"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.2248,
-          32.17761
-        ]
-      },
-      "properties": {
-        "lake_id": "SYN_016",
-        "lake_name": "Ladakh Glacial Lake 16",
-        "region": "Ladakh",
-        "lake_area_m2": 224105.8,
-        "data_mode": "SYNTHETIC"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          79.50932,
-          30.92921
-        ]
-      },
-      "properties": {
-        "lake_id": "SYN_017",
-        "lake_name": "Ladakh Glacial Lake 17",
-        "region": "Ladakh",
-        "lake_area_m2": 620905.0,
-        "data_mode": "SYNTHETIC"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          80.21568,
-          28.86673
-        ]
-      },
-      "properties": {
-        "lake_id": "SYN_018",
-        "lake_name": "Himachal Glacial Lake 18",
+        "lake_id": "GL079211E31005N",
+        "lake_name": "Glacial Lake GL079211E31005N",
         "region": "Himachal Pradesh",
-        "lake_area_m2": 209998.0,
-        "data_mode": "SYNTHETIC"
+        "lake_area_m2": 31000.0,
+        "data_mode": "REAL"
       }
     },
     {
@@ -314,16 +93,16 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          80.10089,
-          27.27285
+          88.123,
+          28.004
         ]
       },
       "properties": {
-        "lake_id": "SYN_019",
-        "lake_name": "Sikkim Glacial Lake 19",
+        "lake_id": "GL088123E28004N",
+        "lake_name": "Glacial Lake GL088123E28004N",
         "region": "Sikkim",
-        "lake_area_m2": 64238.8,
-        "data_mode": "SYNTHETIC"
+        "lake_area_m2": 156000.0,
+        "data_mode": "REAL"
       }
     },
     {
@@ -331,356 +110,16 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          83.37334,
-          34.76166
+          91.234,
+          29.888
         ]
       },
       "properties": {
-        "lake_id": "SYN_020",
-        "lake_name": "Ladakh Glacial Lake 20",
-        "region": "Ladakh",
-        "lake_area_m2": 286636.7,
-        "data_mode": "SYNTHETIC"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          81.14321,
-          32.57123
-        ]
-      },
-      "properties": {
-        "lake_id": "SYN_021",
-        "lake_name": "Ladakh Glacial Lake 21",
-        "region": "Ladakh",
-        "lake_area_m2": 415672.4,
-        "data_mode": "SYNTHETIC"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          79.20616,
-          29.25148
-        ]
-      },
-      "properties": {
-        "lake_id": "SYN_022",
-        "lake_name": "Nepal Glacial Lake 22",
-        "region": "Nepal Border Tract",
-        "lake_area_m2": 487384.7,
-        "data_mode": "SYNTHETIC"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          81.56964,
-          33.34962
-        ]
-      },
-      "properties": {
-        "lake_id": "SYN_023",
-        "lake_name": "Nepal Glacial Lake 23",
-        "region": "Nepal Border Tract",
-        "lake_area_m2": 362463.5,
-        "data_mode": "SYNTHETIC"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          88.96799,
-          28.86423
-        ]
-      },
-      "properties": {
-        "lake_id": "SYN_024",
-        "lake_name": "Nepal Glacial Lake 24",
-        "region": "Nepal Border Tract",
-        "lake_area_m2": 446696.7,
-        "data_mode": "SYNTHETIC"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          87.19434,
-          33.42415
-        ]
-      },
-      "properties": {
-        "lake_id": "SYN_025",
-        "lake_name": "Uttarakhand Glacial Lake 25",
-        "region": "Uttarakhand",
-        "lake_area_m2": 566564.2,
-        "data_mode": "SYNTHETIC"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          81.48808,
-          33.73267
-        ]
-      },
-      "properties": {
-        "lake_id": "SYN_026",
-        "lake_name": "Himachal Glacial Lake 26",
-        "region": "Himachal Pradesh",
-        "lake_area_m2": 349366.7,
-        "data_mode": "SYNTHETIC"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          82.08465,
-          32.06505
-        ]
-      },
-      "properties": {
-        "lake_id": "SYN_027",
-        "lake_name": "Sikkim Glacial Lake 27",
-        "region": "Sikkim",
-        "lake_area_m2": 874115.1,
-        "data_mode": "SYNTHETIC"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          76.14925,
-          34.31663
-        ]
-      },
-      "properties": {
-        "lake_id": "SYN_028",
-        "lake_name": "Ladakh Glacial Lake 28",
-        "region": "Ladakh",
-        "lake_area_m2": 107523.8,
-        "data_mode": "SYNTHETIC"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          85.76141,
-          34.5207
-        ]
-      },
-      "properties": {
-        "lake_id": "SYN_029",
-        "lake_name": "Ladakh Glacial Lake 29",
-        "region": "Ladakh",
-        "lake_area_m2": 309457.0,
-        "data_mode": "SYNTHETIC"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.05605,
-          29.49475
-        ]
-      },
-      "properties": {
-        "lake_id": "SYN_030",
-        "lake_name": "Himachal Glacial Lake 30",
-        "region": "Himachal Pradesh",
-        "lake_area_m2": 858665.3,
-        "data_mode": "SYNTHETIC"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          79.42406,
-          34.44475
-        ]
-      },
-      "properties": {
-        "lake_id": "SYN_031",
-        "lake_name": "Nepal Glacial Lake 31",
-        "region": "Nepal Border Tract",
-        "lake_area_m2": 686956.2,
-        "data_mode": "SYNTHETIC"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          77.38334,
-          31.31529
-        ]
-      },
-      "properties": {
-        "lake_id": "SYN_032",
-        "lake_name": "Ladakh Glacial Lake 32",
-        "region": "Ladakh",
-        "lake_area_m2": 272108.1,
-        "data_mode": "SYNTHETIC"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          83.91661,
-          32.43107
-        ]
-      },
-      "properties": {
-        "lake_id": "SYN_033",
-        "lake_name": "Uttarakhand Glacial Lake 33",
-        "region": "Uttarakhand",
-        "lake_area_m2": 339652.9,
-        "data_mode": "SYNTHETIC"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          88.3955,
-          28.37317
-        ]
-      },
-      "properties": {
-        "lake_id": "SYN_034",
-        "lake_name": "Nepal Glacial Lake 34",
-        "region": "Nepal Border Tract",
-        "lake_area_m2": 827051.7,
-        "data_mode": "SYNTHETIC"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          82.35187,
-          32.09103
-        ]
-      },
-      "properties": {
-        "lake_id": "SYN_035",
-        "lake_name": "Himachal Glacial Lake 35",
-        "region": "Himachal Pradesh",
-        "lake_area_m2": 836543.3,
-        "data_mode": "SYNTHETIC"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          86.81165,
-          34.46914
-        ]
-      },
-      "properties": {
-        "lake_id": "SYN_036",
-        "lake_name": "Sikkim Glacial Lake 36",
-        "region": "Sikkim",
-        "lake_area_m2": 219309.8,
-        "data_mode": "SYNTHETIC"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          83.37564,
-          29.04741
-        ]
-      },
-      "properties": {
-        "lake_id": "SYN_037",
-        "lake_name": "Himachal Glacial Lake 37",
-        "region": "Himachal Pradesh",
-        "lake_area_m2": 81659.8,
-        "data_mode": "SYNTHETIC"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          76.89976,
-          31.13092
-        ]
-      },
-      "properties": {
-        "lake_id": "SYN_038",
-        "lake_name": "Nepal Glacial Lake 38",
-        "region": "Nepal Border Tract",
-        "lake_area_m2": 690421.8,
-        "data_mode": "SYNTHETIC"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          82.17867,
-          28.09133
-        ]
-      },
-      "properties": {
-        "lake_id": "SYN_039",
-        "lake_name": "Nepal Glacial Lake 39",
-        "region": "Nepal Border Tract",
-        "lake_area_m2": 152788.6,
-        "data_mode": "SYNTHETIC"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          83.88572,
-          31.48523
-        ]
-      },
-      "properties": {
-        "lake_id": "SYN_040",
-        "lake_name": "Uttarakhand Glacial Lake 40",
-        "region": "Uttarakhand",
-        "lake_area_m2": 836377.6,
-        "data_mode": "SYNTHETIC"
+        "lake_id": "GL091234E29888N",
+        "lake_name": "Glacial Lake GL091234E29888N",
+        "region": "Tibet",
+        "lake_area_m2": 0.0,
+        "data_mode": "REAL"
       }
     }
   ]

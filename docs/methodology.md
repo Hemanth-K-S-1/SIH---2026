@@ -13,13 +13,22 @@ purposes.
 ## 2. Data sources and how each feature is derived
 
 ### 2.1 Glacial lake inventory
-- **Real:** High Mountain Asia (HMA) glacial lake inventory / Randolph
-  Glacier Inventory (RGI)-style lake layer, loaded from a local
-  GeoJSON/Shapefile placed in `data/raw/lakes/`.
+- **Canonical (preferred for real mode):** the team's shared ML dataset,
+  `data/raw/lakes/glof_lakes.csv` (mirrors `ml/data/raw/glof_lakes.csv`).
+  `GLIMS_I` is used verbatim as `lake_id` — this is the cross-team join key,
+  so it is never replaced with a generated ID. `Latitud`/`Longitd`/`Area`/
+  `Altitud`/`Dist_gr`/`region` map directly onto Member 2's schema (see
+  `docs/feature_dictionary.md` for the exact mapping and unit handling).
+  Checked automatically, before the generic HMA/RGI candidate below.
+- **Generic real:** High Mountain Asia (HMA) glacial lake inventory /
+  Randolph Glacier Inventory (RGI)-style lake layer, loaded from a local
+  GeoJSON/Shapefile placed in `data/raw/lakes/`, used if no canonical CSV is
+  present.
 - **Synthetic fallback:** 20–40 procedurally generated lakes distributed
   across the Himalayan study-area bounding box (Himachal Pradesh,
   Uttarakhand, Sikkim, Arunachal Pradesh, Nepal border tract, Ladakh),
-  clearly labelled `SYNTHETIC (DEMO)`.
+  clearly labelled `SYNTHETIC (DEMO)`, with `SYN_###` IDs. These IDs are
+  never produced when a canonical or generic real inventory is in use.
 
 ### 2.2 Satellite-derived lake area
 - **Real:** Sentinel-2 surface reflectance (`COPERNICUS/S2_SR_HARMONIZED`)
@@ -102,6 +111,31 @@ It must never be presented as the system's final AI prediction. All
 user-facing copy should say the final risk assessment comes from the ML
 model, and this GIS indicator supports/feeds it.
 
+## 4a. Geographic scope — configurable, not a silent filter
+
+The original synthetic-only bounding box (`STUDY_AREA_BBOX`, roughly the
+Indian Himalayan belt) was appropriate for generating plausible demo lakes,
+but Member 1's canonical dataset also includes Hindu Kush lakes (lat ~35.x,
+lon ~69–71.x) that fall outside it. Silently dropping those would break the
+`lake_id` join and quietly shrink the dataset without explanation.
+
+`config.GEO_FILTER_MODE` controls this explicitly:
+
+- `flag_only` (**default**): real/canonical records are never dropped for
+  geography; they're only flagged in the QA report if they fall outside the
+  much wider `HMA_BBOX` (High-Mountain-Asia sanity box, lat 25–40°,
+  lon 60–100° — Hindu Kush through Karakoram to the eastern Himalaya).
+- `hma_strict`: records outside `HMA_BBOX` are dropped (catches genuinely
+  broken coordinates, e.g. swapped lat/lon or a row from the wrong
+  continent) while still keeping legitimate Hindu Kush/Karakoram lakes.
+- `study_area`: restores the original narrow-bbox drop behaviour. Only
+  recommended for synthetic-only runs, since it would incorrectly discard
+  valid real/canonical lakes outside the Indian Himalaya.
+
+Synthetic generation always uses `STUDY_AREA_BBOX` regardless of
+`GEO_FILTER_MODE` — that setting only affects how *real/canonical* records
+are validated.
+
 ## 5. Data-quality validation
 
 Before writing any output, every record is checked for:
@@ -132,6 +166,17 @@ resulting risk-label distribution.
   described as, predicting the exact time of a GLOF event.
 - The `demo_risk_score`/`demo_risk_label` produced here is explicitly a
   `DEMO_RISK` / GIS indicator, not the production AI prediction.
+
+## 6a. Boundary with Member 1's dataset and output
+
+Member 2 reads Member 1's canonical *input* dataset (`glof_lakes.csv`) to
+get a shared, ID-stable lake inventory — this is a read-only, one-directional
+dependency at the *input* stage. Member 2 does not read or depend on Member
+1's *output* (`risk_probability`, `risk_score`, `risk_level`), and never
+writes those fields itself. The two pipelines' outputs are meant to be
+joined downstream (backend or frontend) on `lake_id`, keeping each member's
+responsibilities cleanly separated: Member 2 owns GIS/environmental
+features, Member 1 owns the risk prediction.
 
 ## 7. Deliberate scope exclusions (one-day build constraint)
 

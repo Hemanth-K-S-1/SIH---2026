@@ -131,14 +131,35 @@ def validate_records(records: list[dict]) -> tuple[list[dict], dict]:
         if not (-90 <= lat <= 90 and -180 <= lon <= 180):
             issues["invalid_geometry"] += 1
             continue
-        # Rough sanity check: pipeline is scoped to the Himalayan belt.
-        bbox = config.STUDY_AREA_BBOX
-        margin = 3.0  # degrees of slack so we don't over-reject edge cases
-        if not (bbox["min_lat"] - margin <= lat <= bbox["max_lat"] + margin
-                and bbox["min_lon"] - margin <= lon <= bbox["max_lon"] + margin):
-            issues["invalid_crs_flagged"] += 1
-            # not fatal on its own — flagged, not dropped, since real
-            # inventories may legitimately extend beyond our demo bbox
+
+        # Geographic scope check — behaviour depends on config.GEO_FILTER_MODE
+        # (see config.py for the full rationale). Real/canonical data must
+        # never be silently discarded just for sitting outside the narrow
+        # synthetic-mode study area (e.g. Hindu Kush lakes in Member 1's
+        # canonical dataset), so the default mode only flags, never drops.
+        mode = config.GEO_FILTER_MODE
+        if mode == "study_area":
+            bbox = config.STUDY_AREA_BBOX
+            margin = 3.0
+            in_bounds = (bbox["min_lat"] - margin <= lat <= bbox["max_lat"] + margin
+                         and bbox["min_lon"] - margin <= lon <= bbox["max_lon"] + margin)
+            if not in_bounds:
+                issues["invalid_crs_flagged"] += 1
+                continue
+        elif mode == "hma_strict":
+            bbox = config.HMA_BBOX
+            in_bounds = (bbox["min_lat"] <= lat <= bbox["max_lat"]
+                         and bbox["min_lon"] <= lon <= bbox["max_lon"])
+            if not in_bounds:
+                issues["invalid_crs_flagged"] += 1
+                continue
+        else:  # "flag_only" (default) — never drop, just flag against HMA_BBOX
+            bbox = config.HMA_BBOX
+            in_bounds = (bbox["min_lat"] <= lat <= bbox["max_lat"]
+                         and bbox["min_lon"] <= lon <= bbox["max_lon"])
+            if not in_bounds:
+                issues["invalid_crs_flagged"] += 1
+                # not fatal — flagged only, per GEO_FILTER_MODE="flag_only"
 
         area = rec.get("lake_area_m2") or rec.get("area_current_m2")
         if area is not None and not (config.MIN_PLAUSIBLE_LAKE_AREA_M2 <= area <= config.MAX_PLAUSIBLE_LAKE_AREA_M2):

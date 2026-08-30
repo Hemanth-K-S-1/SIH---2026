@@ -1,0 +1,10 @@
+GLIMS_I,Latitud,Longitd,GLIMS_I2,Type,M_Basin,Basin,Sub_bsn,Area,Altitud,Dist_gr,Gr_fed,GLOF,SmmrPrZ,WtTmpZn,area1990,area2018,area2005,mb_mean,mb_sd,mb_median,mb_q25,mb_q75,region
+GL069987E35795N,35.795,69.987,GL069987E35795N,Glacial,Indus,Kabul,Sub1,0.045,4210,0.8,1,0,Zone1,ZoneA,0.041,0.045,0.043,-0.32,0.11,-0.30,-0.40,-0.22,Hindu Kush
+GL070864E35497N,35.497,70.864,GL070864E35497N,Glacial,Indus,Kabul,Sub2,0.112,3980,1.4,1,0,Zone1,ZoneA,0.098,0.112,0.105,-0.28,0.09,-0.27,-0.35,-0.20,Hindu Kush
+GL070790E35530N,35.530,70.790,GL070790E35530N,Glacial,Indus,Kabul,Sub2,0.077,4520,0.5,1,1,Zone1,ZoneA,0.070,0.077,0.074,-0.35,0.12,-0.33,-0.44,-0.25,Hindu Kush
+GL086412E27912N,27.912,86.412,GL086412E27912N,Glacial,Ganges,Koshi,Sub3,0.203,4890,2.1,1,0,Zone2,ZoneB,0.180,0.203,0.195,-0.20,0.08,-0.19,-0.26,-0.13,Nepal Himalaya
+GL079211E31005N,31.005,79.211,GL079211E31005N,Glacial,Ganges,Sutlej,Sub4,0.031,4650,3.6,0,0,Zone2,ZoneB,0.029,0.031,0.030,-0.18,0.07,-0.17,-0.23,-0.12,Himachal Pradesh
+GL079211E31005N,31.005,79.211,GL079211E31005N,Glacial,Ganges,Sutlej,Sub4,0.031,4650,3.6,0,0,Zone2,ZoneB,0.029,0.031,0.030,-0.18,0.07,-0.17,-0.23,-0.12,Himachal Pradesh
+GL088123E28004N,28.004,88.123,GL088123E28004N,Glacial,Brahmaputra,Teesta,Sub5,0.156,4310,0.9,1,1,Zone2,ZoneB,0.140,0.156,0.148,-0.25,0.10,-0.24,-0.32,-0.17,Sikkim
+,29.5,84.0,,Glacial,Ganges,Gandaki,Sub6,0.05,4000,1.0,1,0,Zone2,ZoneB,0.04,0.05,0.045,-0.2,0.1,-0.2,-0.25,-0.15,Nepal Himalaya
+GL091234E29888N,29.888,91.234,GL091234E29888N,Glacial,Brahmaputra,Yarlung,Sub7,,4700,,1,0,Zone2,ZoneB,,,,,,,,,Tibet

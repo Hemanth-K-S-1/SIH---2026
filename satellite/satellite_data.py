@@ -72,6 +72,14 @@ class SourceStatus:
     dem: str = "not run"
     glacier: str = "not run"
 
+    # Canonical-inventory-specific counters (Member 1's glof_lakes.csv),
+    # populated by LakeInventoryAdapter._load_canonical_csv when that path
+    # is used. Zero/False otherwise.
+    canonical_used: bool = False
+    canonical_id_count: int = 0
+    canonical_duplicate_ids: int = 0
+    canonical_missing_id_rows: int = 0
+
     def as_dict(self) -> dict:
         return {
             "lake_inventory_source": self.lake_inventory,
@@ -88,10 +96,17 @@ class SourceStatus:
 class LakeInventoryAdapter:
     """Loads the base list of glacial lakes to run the pipeline over.
 
-    Real source: High Mountain Asia (HMA) glacial lake inventory / RGI-style
-    lake layer, expected as a local GeoJSON/SHP under data/raw/lakes/.
-    Synthetic fallback: procedurally generated lakes within the Himalayan
-    study-area bounding box, clearly labelled DEMO/SYNTHETIC.
+    Tries, in order, whenever config.USE_REAL_DATA is True:
+
+    1. CANONICAL team inventory — data/raw/lakes/glof_lakes.csv (or whatever
+       config.CANONICAL_LAKES_CSV_NAME is set to). This is Member 1's ML
+       dataset. Its GLIMS_I column becomes lake_id directly — no synthetic
+       IDs are minted when this source is used, since GLIMS_I is the
+       team-wide join key.
+    2. Generic HMA/RGI-style lake layer (GeoJSON/SHP) under data/raw/lakes/.
+    3. Synthetic fallback: procedurally generated lakes within the
+       Himalayan study-area bounding box, clearly labelled DEMO/SYNTHETIC,
+       using SYN_### IDs. SYN_### IDs are ONLY ever produced here.
     """
 
     def __init__(self, status: SourceStatus, rng: random.Random):
@@ -100,6 +115,22 @@ class LakeInventoryAdapter:
 
     def load(self) -> list[dict]:
         if config.USE_REAL_DATA:
+            canonical_path = config.RAW_LAKES_DIR / config.CANONICAL_LAKES_CSV_NAME
+            if canonical_path.exists():
+                try:
+                    lakes = self._load_canonical_csv(canonical_path)
+                    if lakes:
+                        self.status.lake_inventory = (
+                            f"CANONICAL (Member 1 ML dataset): {canonical_path.name} "
+                            f"[GLIMS_I -> lake_id, {len(lakes)} rows]"
+                        )
+                        return lakes
+                    print(f"  [lake inventory] {canonical_path.name} found but produced "
+                          "zero usable rows -> trying other real sources")
+                except Exception as exc:  # noqa: BLE001
+                    print(f"  [lake inventory] failed to parse canonical CSV "
+                          f"{canonical_path.name}: {exc}")
+
             local = _find_first_existing(config.RAW_LAKES_DIR, config.LAKE_INVENTORY_CANDIDATES)
             if local is not None:
                 try:
@@ -109,13 +140,101 @@ class LakeInventoryAdapter:
                         return lakes
                 except Exception as exc:  # noqa: BLE001 - deliberately broad, adapter must degrade gracefully
                     print(f"  [lake inventory] failed to parse {local.name}: {exc}")
-            print("  [lake inventory] no usable local HMA/RGI lake file found "
-                  f"in {config.RAW_LAKES_DIR} -> falling back to synthetic lakes")
+            print("  [lake inventory] no canonical CSV and no usable local HMA/RGI lake "
+                  f"file found in {config.RAW_LAKES_DIR} -> falling back to synthetic lakes")
 
         self.status.lake_inventory = "SYNTHETIC (DEMO)"
         return self._generate_synthetic()
 
-    # -- real branch --------------------------------------------------
+    # -- canonical branch (Member 1's ML dataset) -----------------------
+    def _load_canonical_csv(self, path: Path) -> list[dict]:
+        """Reads the team's canonical glof_lakes.csv and maps it onto
+        Member 2's internal schema per config.CANONICAL_COLUMN_MAP.
+
+        GLIMS_I is used verbatim as lake_id — this is the shared join key
+        with Member 1's ML output (lake_id, risk_probability, risk_score,
+        risk_level) and must never be replaced with a synthetic ID.
+        """
+        import csv as _csv
+
+        lakes: list[dict] = []
+        seen_ids: set[str] = set()
+        duplicate_count = 0
+        missing_id_count = 0
+
+        with open(path, newline="", encoding="utf-8-sig") as f:
+            reader = _csv.DictReader(f)
+            for row in reader:
+                lake_id = (row.get("GLIMS_I") or "").strip()
+                if not lake_id:
+                    missing_id_count += 1
+                    continue
+                if lake_id in seen_ids:
+                    duplicate_count += 1
+                    continue
+                seen_ids.add(lake_id)
+
+                lat = self._to_float(row.get("Latitud"))
+                lon = self._to_float(row.get("Longitd"))
+                if lat is None or lon is None:
+                    continue
+
+                area_raw = self._to_float(row.get("Area"))
+                lake_area_m2 = None
+                if area_raw is not None:
+                    lake_area_m2 = area_raw * 1_000_000.0 if config.CANONICAL_AREA_IS_KM2 else area_raw
+
+                elevation_m = self._to_float(row.get("Altitud"))
+                distance_to_glacier_km = self._to_float(row.get("Dist_gr"))
+                region = (row.get("region") or "Unknown").strip() or "Unknown"
+
+                lake: dict = {
+                    "lake_id": lake_id,
+                    "lake_name": f"Glacial Lake {lake_id}",
+                    "region": region,
+                    "latitude": lat,
+                    "longitude": lon,
+                    "lake_area_m2": lake_area_m2 if lake_area_m2 is not None else 0.0,
+                    "source_dataset": "canonical",
+                }
+                # Carry pre-known GIS values through directly so DEMAdapter /
+                # GlacierAdapter don't need to (and shouldn't) re-derive or
+                # overwrite them with synthetic numbers — see
+                # member2_pipeline.build_records().
+                if elevation_m is not None:
+                    lake["elevation_m"] = elevation_m
+                if distance_to_glacier_km is not None:
+                    lake["distance_to_glacier_km"] = distance_to_glacier_km
+
+                lakes.append(lake)
+
+        if duplicate_count:
+            print(f"  [lake inventory] {duplicate_count} duplicate GLIMS_I rows in "
+                  f"{path.name} were skipped (first occurrence kept)")
+        if missing_id_count:
+            print(f"  [lake inventory] {missing_id_count} rows in {path.name} had no "
+                  "GLIMS_I value and were skipped")
+
+        self.status.canonical_used = True
+        self.status.canonical_id_count = len(lakes)
+        self.status.canonical_duplicate_ids = duplicate_count
+        self.status.canonical_missing_id_rows = missing_id_count
+
+        return lakes
+
+    @staticmethod
+    def _to_float(value) -> Optional[float]:
+        if value is None:
+            return None
+        s = str(value).strip()
+        if s == "" or s.lower() in ("nan", "none", "na"):
+            return None
+        try:
+            return float(s)
+        except ValueError:
+            return None
+
+    # -- real branch (generic HMA/RGI GeoJSON/SHP) ----------------------
     def _load_local_geojson(self, path: Path) -> list[dict]:
         if path.suffix.lower() != ".geojson" and path.suffix.lower() != ".json":
             # .shp etc. needs geopandas/fiona; try lazily.
@@ -382,20 +501,39 @@ class DEMAdapter:
             self._checked = True
         return self._dem_path
 
-    def get_elevation_slope(self, lat: float, lon: float) -> dict:
+    def get_elevation_slope(self, lat: float, lon: float, known_elevation_m: Optional[float] = None) -> dict:
+        """`known_elevation_m` lets a caller (e.g. the canonical CSV loader,
+        which already has an Altitud column) supply an already-known
+        elevation so it is never overwritten with a synthetic value. Slope
+        is always (re)derived here — from DEM if available, else synthetic
+        — since the canonical inventory doesn't carry slope.
+        """
         if config.USE_REAL_DATA:
             dem_path = self._locate_dem()
             if dem_path is not None:
                 try:
                     result = self._read_dem(dem_path, lat, lon)
-                    self.status.dem = f"REAL: Copernicus DEM local file ({dem_path.name})"
+                    if known_elevation_m is not None:
+                        result["elevation_m"] = round(known_elevation_m, 1)
+                        self.status.dem = ("MIXED: elevation from CANONICAL inventory, "
+                                            f"slope from Copernicus DEM local file ({dem_path.name})")
+                    else:
+                        self.status.dem = f"REAL: Copernicus DEM local file ({dem_path.name})"
                     return result
                 except Exception as exc:  # noqa: BLE001
                     print(f"  [dem] failed reading {dem_path.name} at ({lat},{lon}): {exc}")
             elif not self._warned_no_source:
                 print(f"  [dem] no Copernicus DEM GeoTIFF found in {config.RAW_DEM_DIR} "
-                      "-> synthetic elevation/slope used for all lakes")
+                      "-> synthetic elevation/slope used where not already known")
                 self._warned_no_source = True
+
+        if known_elevation_m is not None:
+            if self.status.dem in ("not run",):
+                self.status.dem = "MIXED: elevation from CANONICAL inventory, slope SYNTHETIC (DEMO)"
+            return {
+                "elevation_m": round(known_elevation_m, 1),
+                "slope_deg": round(self.rng.uniform(*config.SYNTHETIC_SLOPE_RANGE_DEG), 2),
+            }
 
         if self.status.dem in ("not run",):
             self.status.dem = "SYNTHETIC (DEMO)"
@@ -508,7 +646,16 @@ class GlacierAdapter:
             pass
         return pts
 
-    def get_distance_km(self, lat: float, lon: float) -> dict:
+    def get_distance_km(self, lat: float, lon: float, known_distance_km: Optional[float] = None) -> dict:
+        """`known_distance_km` lets a caller (e.g. the canonical CSV loader,
+        which already has a Dist_gr column) supply an already-known
+        glacier distance so it is never overwritten with a synthetic or
+        re-derived value.
+        """
+        if known_distance_km is not None:
+            self.status.glacier = "CANONICAL (Member 1 ML dataset, Dist_gr column)"
+            return {"distance_to_glacier_km": round(known_distance_km, 3)}
+
         if config.USE_REAL_DATA:
             pts = self._load_glacier_vertices()
             if pts:
@@ -517,7 +664,7 @@ class GlacierAdapter:
                 return {"distance_to_glacier_km": round(nearest, 3)}
             if not self._warned_no_source:
                 print(f"  [glacier] no RGI/GLIMS layer found in {config.RAW_GLACIERS_DIR} "
-                      "-> synthetic glacier distance used for all lakes")
+                      "-> synthetic glacier distance used where not already known")
                 self._warned_no_source = True
 
         if self.status.glacier in ("not run",):

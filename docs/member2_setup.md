@@ -59,7 +59,8 @@ Real mode looks for local files first, in these folders (create them if they
 don't exist — `config.ensure_directories()` does this automatically on run):
 
 ```
-data/raw/lakes/      -> HMA glacial lake inventory or RGI lake layer
+data/raw/lakes/      -> canonical team CSV (see section 3a) OR
+                         HMA glacial lake inventory / RGI lake layer
                          (e.g. hma_glacial_lakes.geojson)
 data/raw/dem/         -> Copernicus DEM GeoTIFF
                          (e.g. copernicus_dem.tif)
@@ -73,7 +74,64 @@ data/raw/weather/     -> ERA5-Land extract
 
 You don't need every one of these — the pipeline reports per-source whether
 it used real data or fell back to synthetic, so partial real data is fine
-for a demo (e.g. real lake inventory + real DEM, synthetic weather).
+for a demo (e.g. canonical lake inventory + real DEM, synthetic weather).
+
+### 3a. Team / canonical integration (recommended — this is how Member 2 and
+Member 1 stay joinable)
+
+If your team is using Member 1's canonical ML dataset
+(`ml/data/raw/glof_lakes.csv`), copy or symlink it to:
+
+```
+data/raw/lakes/glof_lakes.csv
+```
+
+The pipeline **automatically detects this file** and checks it **before**
+any generic HMA/RGI GeoJSON/Shapefile candidate. When it's found:
+
+- `GLIMS_I` is used **verbatim** as `lake_id` — no `SYN_###` IDs are
+  generated. This is what lets the frontend/backend later join Member 2's
+  GIS features to Member 1's ML predictions on `lake_id` alone.
+- `Latitud` / `Longitd` / `Area` / `Altitud` / `Dist_gr` / `region` map
+  directly onto `latitude` / `longitude` / `lake_area_m2` / `elevation_m` /
+  `distance_to_glacier_km` / `region`. See
+  `docs/feature_dictionary.md` for the exact mapping and unit handling
+  (`Area` is treated as km² by default, matching RGI/GLIMS convention — set
+  `CANONICAL_AREA_UNIT=m2` if your copy is already in m²).
+- Since `Altitud` and `Dist_gr` are already known, the DEM/glacier adapters
+  **do not** overwrite them with synthetic or re-derived values — they only
+  fill in `slope_deg` (not present in the canonical CSV), from a local DEM
+  if available, else synthetic.
+- Duplicate `GLIMS_I` rows and rows with a blank `GLIMS_I` are skipped and
+  counted (reported in the QA output), never silently kept or given a
+  fabricated ID.
+- Lakes outside the old narrow Himalayan synthetic bounding box (e.g. Hindu
+  Kush lakes around lat ~35.x, lon ~69–71.x) are **kept**, not dropped — see
+  section 3b.
+
+Quick test with a small sample:
+
+```bash
+# from your ml/ or wherever glof_lakes.csv lives:
+cp ml/data/raw/glof_lakes.csv data/raw/lakes/glof_lakes.csv
+python -m satellite.member2_pipeline --real
+```
+
+The QA report prints a dedicated "Canonical (Member 1 ML dataset)
+integration" block: how many `GLIMS_I` IDs were loaded, how many duplicates/
+missing IDs were skipped, and confirms no `SYN_*` IDs leaked into the run.
+
+### 3b. Geographic scope is configurable, not a silent filter
+
+`satellite/config.py` sets `GEO_FILTER_MODE`, default `"flag_only"`: real and
+canonical records are **never dropped** for falling outside the old
+synthetic-mode study area — they're only flagged in the QA report if they
+also fall outside the much wider High-Mountain-Asia sanity box
+(`HMA_BBOX`, roughly lat 25–40°, lon 60–100°, covering Hindu Kush through
+Karakoram to the eastern Himalaya). Set `GEO_FILTER_MODE=hma_strict` to
+actually drop records outside that wide box (catches genuinely broken
+coordinates), or `GEO_FILTER_MODE=study_area` to restore the old narrow-bbox
+drop behaviour (only recommended for synthetic-only runs).
 
 Suggested download sources:
 - **Lakes:** HMA glacial lake inventory (NSIDC) or RGI (glims.org / GLIMS
@@ -144,17 +202,26 @@ formula.
 - **Member 1 (ML):** read `data/lakes_features.csv`. Treat `demo_risk_score`
   as one optional input feature, not the label to predict. `data_mode`
   tells you whether a row's inputs were real or synthetic, which matters
-  for training-vs-demo data hygiene.
+  for training-vs-demo data hygiene. When Member 2 ran in canonical mode,
+  `lake_id` is exactly your `GLIMS_I` value, so you can join Member 2's
+  feature table directly onto your own `glof_lakes.csv`-derived training
+  data or model output on `lake_id` — no fuzzy matching needed.
 - **Member 3 (backend):** `lakes_features.csv` is the canonical table to
   load into whatever storage/API layer the backend uses. Column names are
   stable per `docs/feature_dictionary.md`; new columns may be appended in
   future runs but existing ones won't be renamed without a compatibility
-  shim.
+  shim. The backend should **join** Member 2's GIS table with Member 1's ML
+  output table (`lake_id, risk_probability, risk_score, risk_level`) on
+  `lake_id` — never on row position/array index, since row order isn't
+  guaranteed to match between the two pipelines.
 - **Member 4 (frontend):** use `data/lakes_for_frontend.geojson` directly as
   a map source — it already contains the scientific-framing disclaimer text
   in `risk_disclaimer` on every feature, so the UI doesn't need to hardcode
   it separately (though it's good practice to also show it near any GLOF
-  risk visualization).
+  risk visualization). This file intentionally does **not** contain
+  `risk_probability` / `risk_score` / `risk_level` — those come from Member
+  1's output and should be joined in in the backend or client on `lake_id`
+  before rendering the final risk map.
 
 ## 8. Troubleshooting
 

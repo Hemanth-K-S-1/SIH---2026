@@ -108,10 +108,18 @@ def build_records(rng: random.Random) -> tuple[list[dict], SourceStatus]:
         rec.update(area_obs)
         rec.update(compute_area_change(area_obs["area_current_m2"], area_obs["area_previous_m2"]))
 
-        dem_vals = dem.get_elevation_slope(lake["latitude"], lake["longitude"])
+        # If the lake inventory already supplied elevation/glacier-distance
+        # (canonical CSV -> Altitud / Dist_gr), pass them through so the DEM
+        # and glacier adapters use them as-is instead of re-deriving or
+        # overwriting with synthetic values.
+        dem_vals = dem.get_elevation_slope(
+            lake["latitude"], lake["longitude"], known_elevation_m=lake.get("elevation_m"),
+        )
         rec.update(dem_vals)
 
-        glacier_vals = glacier.get_distance_km(lake["latitude"], lake["longitude"])
+        glacier_vals = glacier.get_distance_km(
+            lake["latitude"], lake["longitude"], known_distance_km=lake.get("distance_to_glacier_km"),
+        )
         rec.update(glacier_vals)
 
         weather_vals = weather.get_weather_features(lake)
@@ -215,6 +223,20 @@ def print_qa_report(records: list[dict], issues: dict, status: SourceStatus, dro
     print("Data quality issues detected:")
     for k, v in issues.items():
         print(f"  - {k:24s}: {v}")
+
+    print("\nCanonical (Member 1 ML dataset) integration:")
+    if status.canonical_used:
+        valid_coords = int(df["latitude"].notna().sum()) if "latitude" in df.columns else 0
+        print(f"  - canonical lake ID source  : {status.lake_inventory}")
+        print(f"  - canonical IDs loaded      : {status.canonical_id_count}")
+        print(f"  - duplicate GLIMS_I skipped : {status.canonical_duplicate_ids}")
+        print(f"  - rows missing GLIMS_I      : {status.canonical_missing_id_rows}")
+        print(f"  - valid coordinates (clean) : {valid_coords} / {len(df)}")
+        non_syn = int((~df["lake_id"].astype(str).str.startswith("SYN_")).sum()) if "lake_id" in df.columns else 0
+        print(f"  - lake_id values NOT SYN_*  : {non_syn} / {len(df)}  "
+              "(should be all of them in canonical mode)")
+    else:
+        print("  - not used this run (synthetic mode or no glof_lakes.csv found)")
 
     if df.empty:
         print("\n[WARNING] No records survived validation — nothing to report.")

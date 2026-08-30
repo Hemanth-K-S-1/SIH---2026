@@ -66,6 +66,11 @@ OUTPUT_LAKES_FRONTEND_GEOJSON: Path = DATA_DIR / "lakes_for_frontend.geojson"
 # Well-known candidate filenames the pipeline will look for in "real data"
 # mode before deciding a source is unavailable. Any of these being present
 # is enough; teams do not need every one.
+# The team's canonical inventory (Member 1's ML dataset). Checked FIRST in
+# real mode, ahead of the generic HMA/RGI-style candidates below, because it
+# is the shared source of truth for lake_id across the whole team.
+CANONICAL_LAKES_CSV_NAME = "glof_lakes.csv"
+
 LAKE_INVENTORY_CANDIDATES = [
     "hma_glacial_lakes.geojson",
     "himalaya_lakes.geojson",
@@ -73,6 +78,26 @@ LAKE_INVENTORY_CANDIDATES = [
     "lakes.geojson",
     "lakes.shp",
 ]
+
+# Column names in the canonical team CSV (ml/data/raw/glof_lakes.csv, mirrored
+# locally at data/raw/lakes/glof_lakes.csv) and how they map onto Member 2's
+# internal schema. GLIMS_I is the team-wide join key -> lake_id.
+CANONICAL_COLUMN_MAP = {
+    "GLIMS_I": "lake_id",
+    "Latitud": "latitude",
+    "Longitd": "longitude",
+    "Area": "lake_area_m2",
+    "Altitud": "elevation_m",
+    "Dist_gr": "distance_to_glacier_km",
+    "region": "region",
+}
+
+# RGI/GLIMS-style "Area" attributes are conventionally recorded in km^2, not
+# m^2. Since Member 2's internal schema is in m^2 (lake_area_m2), the
+# canonical loader converts using this flag. Set to False (or override with
+# env var CANONICAL_AREA_UNIT=m2) if your copy of glof_lakes.csv already has
+# Area in m^2.
+CANONICAL_AREA_IS_KM2 = os.environ.get("CANONICAL_AREA_UNIT", "km2").strip().lower() != "m2"
 DEM_CANDIDATES = [
     "copernicus_dem.tif",
     "copdem_glo30.tif",
@@ -92,18 +117,46 @@ WEATHER_CANDIDATES = [
 ]
 
 # ---------------------------------------------------------------------------
-# 3. STUDY AREA (used to bound synthetic generation + sanity-check real data)
+# 3. STUDY AREA (used to bound SYNTHETIC generation only, and to optionally
+#    flag/filter real data — NOT to silently discard real canonical lakes)
 # ---------------------------------------------------------------------------
 # Rough bounding box covering the Indian Himalaya / high-mountain-Asia belt
 # relevant to GLOF risk (Himachal Pradesh, Uttarakhand, Sikkim, Nepal border
-# tracts). Real data outside this box is still accepted; it's only used to
-# keep synthetic points geographically plausible.
+# tracts). This is used to keep SYNTHETIC points geographically plausible.
+#
+# IMPORTANT: Member 1's canonical dataset (ml/data/raw/glof_lakes.csv) also
+# includes Hindu Kush lakes (e.g. lat ~35.x, lon ~69-71.x), which sit outside
+# this box. Real/canonical data is therefore NEVER dropped just for falling
+# outside STUDY_AREA_BBOX — see GEO_FILTER_MODE below.
 STUDY_AREA_BBOX = {
     "min_lat": 27.0,
     "max_lat": 35.5,
     "min_lon": 76.0,
     "max_lon": 89.0,
 }
+
+# A wider bounding box covering the full High-Mountain-Asia / Hindu Kush -
+# Himalaya - Karakoram belt. Used as the hard sanity-check range for REAL
+# and CANONICAL data (catches genuinely broken coordinates — e.g. lat/lon
+# swapped, or a row from a totally different continent — without rejecting
+# legitimate Hindu Kush or Karakoram lakes).
+HMA_BBOX = {
+    "min_lat": 25.0,
+    "max_lat": 40.0,
+    "min_lon": 60.0,
+    "max_lon": 100.0,
+}
+
+# How geographic scope is enforced. This is intentionally configurable
+# rather than a single hardcoded bbox check:
+#   "flag_only"   -> never drop for geography, only flag out-of-STUDY_AREA_BBOX
+#                    records in the QA report (default; safest for canonical data)
+#   "hma_strict"  -> drop records outside HMA_BBOX (catches clearly broken
+#                    coordinates); still keeps Hindu Kush / Karakoram lakes
+#   "study_area"  -> drop records outside STUDY_AREA_BBOX (legacy behaviour;
+#                    intended for SYNTHETIC-only runs, not recommended for
+#                    real/canonical data since it would discard valid lakes)
+GEO_FILTER_MODE = os.environ.get("GEO_FILTER_MODE", "flag_only").strip().lower()
 
 REGIONS = [
     "Himachal Pradesh",
