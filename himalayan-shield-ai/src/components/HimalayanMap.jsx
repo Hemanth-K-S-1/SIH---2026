@@ -1,200 +1,309 @@
 import {
-MapContainer,
-TileLayer,
-CircleMarker,
-Popup,
-useMap
+  MapContainer,
+  TileLayer,
+  CircleMarker,
+  Polygon,
+  Popup,
+  useMap
 } from "react-leaflet";
 
 import { useEffect } from "react";
 
 import "leaflet/dist/leaflet.css";
 
+
 function MapFocus({ selectedLake }) {
-const map = useMap();
+  const map = useMap();
 
-useEffect(() => {
-if (!selectedLake) {
-return;
+  useEffect(() => {
+    if (!selectedLake) {
+      return;
+    }
+
+    map.flyTo(
+      [
+        selectedLake.latitude,
+        selectedLake.longitude
+      ],
+      8,
+      {
+        duration: 1.2
+      }
+    );
+  }, [selectedLake, map]);
+
+  return null;
 }
 
-map.flyTo(
-  [selectedLake.latitude, selectedLake.longitude],
-  8,
-  {
-    duration: 1.2
-  }
-);
-
-}, [selectedLake, map]);
-
-return null;
-}
 
 function HimalayanMap({
-lakes,
-selectedLake,
-onSelectLake
+  lakes,
+  selectedLake,
+  onSelectLake
 }) {
-const getRiskColor = (riskLevel) => {
-if (riskLevel === "CRITICAL") {
-return "#ef4444";
-}
 
-if (riskLevel === "WARNING") {
-  return "#eab308";
-}
+  const getRiskColor = (riskLevel) => {
 
-if (riskLevel === "SAFE") {
-  return "#22c55e";
-}
+    if (riskLevel === "CRITICAL") {
+      return "#ef4444";
+    }
 
-return "#38bdf8";
-};
+    if (riskLevel === "WARNING") {
+      return "#eab308";
+    }
 
-return (
-  <div className="map-wrapper">
-    <MapContainer
-      center={[28.2, 87.5]}
-      zoom={6}
-      scrollWheelZoom={true}
-      className="himalayan-map"
-    >
-      <TileLayer
-        attribution="&copy; OpenStreetMap contributors"
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-      />
+    if (riskLevel === "SAFE") {
+      return "#22c55e";
+    }
 
-      <MapFocus selectedLake={selectedLake} />
+    return "#38bdf8";
+  };
 
-      {lakes.map((lake) => {
-      const isSelected =
-        selectedLake &&
-        selectedLake.lake_id === lake.lake_id;
 
-      const riskColor = getRiskColor(
-        lake.risk_level
-      );
+  const LakePopup = ({
+    lake,
+    riskColor
+  }) => {
+    return (
+      <Popup>
 
-      let markerRadius = 9;
+        <div className="lake-popup">
 
-      if (isSelected) {
-        markerRadius = 15;
-      } else if (lake.risk_level === "CRITICAL") {
-        markerRadius = 12;
-      }
+          <h3>
+            {lake.lake_name}
+          </h3>
 
-      return (
-        <CircleMarker
-          key={lake.lake_id}
-          center={[
-            lake.latitude,
-            lake.longitude
-          ]}
-          radius={markerRadius}
-          pathOptions={{
-            color: isSelected
-              ? "#ffffff"
-              : riskColor,
-            fillColor: riskColor,
-            fillOpacity: isSelected
-              ? 1
-              : 0.8,
-            weight: isSelected
-              ? 4
-              : 2
-          }}
-          eventHandlers={{
-            click: () => {
-              onSelectLake(lake);
-            }
-          }}
-        >
+          <p>
+            {lake.region}
+          </p>
 
-          <Popup>
+          <div className="popup-risk">
 
-            <div className="lake-popup">
+            <span>
+              Risk Score
+            </span>
 
-              <h3>
-                {lake.lake_name}
-              </h3>
+            <strong
+              style={{
+                color: riskColor
+              }}
+            >
+              {lake.risk_score}%
+            </strong>
 
-              <p>
-                {lake.region}
-              </p>
+          </div>
 
-              <div className="popup-risk">
-                <span>
-                  Risk Score
-                </span>
+          <div className="popup-status">
 
-                <strong
-                  style={{
-                    color: riskColor
-                  }}
-                >
-                  {lake.risk_score}%
-                </strong>
-              </div>
+            <span>
+              Status
+            </span>
 
-              <div className="popup-status">
-                <span>
-                  Status
-                </span>
+            <strong
+              style={{
+                color: riskColor
+              }}
+            >
+              {lake.risk_level}
+            </strong>
 
-                <strong
-                  style={{
-                    color: riskColor
-                  }}
-                >
-                  {lake.risk_level}
-                </strong>
-              </div>
+          </div>
 
-              <div className="popup-details">
+          <div className="popup-details">
 
-                <span>
-                  🌧️ Rainfall:{" "}
-                  {lake.rainfall_7d_mm} mm
-                </span>
+            <span>
+              🌧️ Rainfall:{" "}
+              {lake.rainfall_7d_mm ?? "N/A"} mm
+            </span>
 
-                <span>
-                  💧 Water level: ↑{" "}
-                  {lake.water_level_change}%
-                </span>
+            <span>
+              💧 Water Level: ↑{" "}
+              {lake.water_level_change ?? "N/A"}%
+            </span>
 
-                <span>
-                  📐 Area change: ↑{" "}
-                  {lake.lake_area_change_pct}%
-                </span>
+            <span>
+              📐 Area Change: ↑{" "}
+              {lake.lake_area_change_pct ?? "N/A"}%
+            </span>
 
-              </div>
+          </div>
 
-            </div>
+        </div>
 
-          </Popup>
+      </Popup>
+    );
+  };
 
-        </CircleMarker>
-      );
-    })}
 
-  </MapContainer>
+  return (
 
-  <div className="map-overlay">
+    <div className="map-wrapper">
 
-    <div className="map-overlay-title">
-      LIVE LAKE MONITORING
+      <MapContainer
+        center={[28.2, 87.5]}
+        zoom={6}
+        scrollWheelZoom={true}
+        className="himalayan-map"
+      >
+
+        <TileLayer
+          attribution="&copy; OpenStreetMap contributors"
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        />
+
+
+        <MapFocus
+          selectedLake={selectedLake}
+        />
+
+
+        {lakes.map((lake) => {
+
+          const isSelected =
+            selectedLake &&
+            selectedLake.lake_id === lake.lake_id;
+
+          const riskColor =
+            getRiskColor(lake.risk_level);
+
+
+          /*
+            If Member 2 provides a lake boundary,
+            draw the actual lake polygon.
+          */
+
+          if (
+            lake.boundary &&
+            lake.boundary.length > 2
+          ) {
+
+            return (
+
+              <Polygon
+                key={lake.lake_id}
+                positions={lake.boundary}
+
+                pathOptions={{
+                  color: riskColor,
+
+                  fillColor: riskColor,
+
+                  fillOpacity:
+                    isSelected
+                      ? 0.55
+                      : 0.3,
+
+                  weight:
+                    isSelected
+                      ? 4
+                      : 2
+                }}
+
+                eventHandlers={{
+                  click: () => {
+                    onSelectLake(lake);
+                  }
+                }}
+              >
+
+                <LakePopup
+                  lake={lake}
+                  riskColor={riskColor}
+                />
+
+              </Polygon>
+            );
+          }
+
+
+          /*
+            Current fallback:
+            If no boundary exists,
+            show a circular marker.
+          */
+
+          let markerRadius = 9;
+
+          if (isSelected) {
+            markerRadius = 15;
+          }
+
+          else if (
+            lake.risk_level === "CRITICAL"
+          ) {
+            markerRadius = 12;
+          }
+
+
+          return (
+
+            <CircleMarker
+              key={lake.lake_id}
+
+              center={[
+                lake.latitude,
+                lake.longitude
+              ]}
+
+              radius={markerRadius}
+
+              pathOptions={{
+
+                color:
+                  isSelected
+                    ? "#ffffff"
+                    : riskColor,
+
+                fillColor: riskColor,
+
+                fillOpacity:
+                  isSelected
+                    ? 1
+                    : 0.8,
+
+                weight:
+                  isSelected
+                    ? 4
+                    : 2
+              }}
+
+              eventHandlers={{
+                click: () => {
+                  onSelectLake(lake);
+                }
+              }}
+            >
+
+              <LakePopup
+                lake={lake}
+                riskColor={riskColor}
+              />
+
+            </CircleMarker>
+
+          );
+
+        })}
+
+      </MapContainer>
+
+
+      <div className="map-overlay">
+
+        <div className="map-overlay-title">
+          LIVE LAKE MONITORING
+        </div>
+
+        <div className="map-overlay-status">
+          ● Satellite & Environmental Data
+        </div>
+
+      </div>
+
     </div>
 
-    <div className="map-overlay-status">
-      ● Satellite & Environmental Data
-    </div>
-
-  </div>
-
-</div>
-
-);
+  );
 }
+
 
 export default HimalayanMap;
