@@ -1,0 +1,267 @@
+{
+  "type": "FeatureCollection",
+  "generated_at_utc": "2026-08-30T10:46:17.352473+00:00",
+  "generator": "Himalayan Shield AI - Member 2 Satellite/GIS pipeline",
+  "data_mode": "REAL",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          69.987,
+          35.795
+        ]
+      },
+      "properties": {
+        "lake_id": "GL069987E35795N",
+        "lake_name": "Glacial Lake GL069987E35795N",
+        "region": "Hindu Kush",
+        "lake_area_m2": 45000.0,
+        "source_dataset": "canonical",
+        "elevation_m": 4210.0,
+        "distance_to_glacier_km": 0.8,
+        "observation_date": "2026-08-29",
+        "previous_observation_date": "2025-09-24",
+        "satellite_source": "SYNTHETIC (DEMO) - simulated Sentinel-2 style observation",
+        "area_current_m2": 45000.0,
+        "area_previous_m2": 37320.5,
+        "cloud_cover_pct": 8.3,
+        "lake_area_change_m2": 7679.5,
+        "lake_area_change_pct": 20.58,
+        "slope_deg": 11.6,
+        "rainfall_7d_mm": 132.6,
+        "rainfall_30d_mm": 287.4,
+        "temp_7d_c": 15.52,
+        "temp_30d_c": -5.91,
+        "weather_source": "SYNTHETIC (DEMO)",
+        "demo_risk_score": 57.14,
+        "demo_risk_label": "HIGH",
+        "risk_disclaimer": "GIS risk indicator only (DEMO_RISK) \u2014 near-real-time / latest available satellite observation. Not a continuous real-time feed. Final AI-based GLOF risk estimation and early-warning decision support is produced by the ML model; this system does not predict the exact time of a GLOF event.",
+        "data_mode": "REAL"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          70.864,
+          35.497
+        ]
+      },
+      "properties": {
+        "lake_id": "GL070864E35497N",
+        "lake_name": "Glacial Lake GL070864E35497N",
+        "region": "Hindu Kush",
+        "lake_area_m2": 112000.0,
+        "source_dataset": "canonical",
+        "elevation_m": 3980.0,
+        "distance_to_glacier_km": 1.4,
+        "observation_date": "2026-08-29",
+        "previous_observation_date": "2026-03-09",
+        "satellite_source": "SYNTHETIC (DEMO) - simulated Sentinel-2 style observation",
+        "area_current_m2": 112000.0,
+        "area_previous_m2": 100110.1,
+        "cloud_cover_pct": 6.6,
+        "lake_area_change_m2": 11889.9,
+        "lake_area_change_pct": 11.88,
+        "slope_deg": 23.73,
+        "rainfall_7d_mm": 4.8,
+        "rainfall_30d_mm": 91.5,
+        "temp_7d_c": 9.95,
+        "temp_30d_c": 5.08,
+        "weather_source": "SYNTHETIC (DEMO)",
+        "demo_risk_score": 52.88,
+        "demo_risk_label": "HIGH",
+        "risk_disclaimer": "GIS risk indicator only (DEMO_RISK) \u2014 near-real-time / latest available satellite observation. Not a continuous real-time feed. Final AI-based GLOF risk estimation and early-warning decision support is produced by the ML model; this system does not predict the exact time of a GLOF event.",
+        "data_mode": "REAL"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          70.79,
+          35.53
+        ]
+      },
+      "properties": {
+        "lake_id": "GL070790E35530N",
+        "lake_name": "Glacial Lake GL070790E35530N",
+        "region": "Hindu Kush",
+        "lake_area_m2": 77000.0,
+        "source_dataset": "canonical",
+        "elevation_m": 4520.0,
+        "distance_to_glacier_km": 0.5,
+        "observation_date": "2026-08-11",
+        "previous_observation_date": "2026-01-02",
+        "satellite_source": "SYNTHETIC (DEMO) - simulated Sentinel-2 style observation",
+        "area_current_m2": 77000.0,
+        "area_previous_m2": 74168.5,
+        "cloud_cover_pct": 24.3,
+        "lake_area_change_m2": 2831.5,
+        "lake_area_change_pct": 3.82,
+        "slope_deg": 2.28,
+        "rainfall_7d_mm": 145.0,
+        "rainfall_30d_mm": 296.2,
+        "temp_7d_c": 2.83,
+        "temp_30d_c": -4.27,
+        "weather_source": "SYNTHETIC (DEMO)",
+        "demo_risk_score": 42.68,
+        "demo_risk_label": "MODERATE",
+        "risk_disclaimer": "GIS risk indicator only (DEMO_RISK) \u2014 near-real-time / latest available satellite observation. Not a continuous real-time feed. Final AI-based GLOF risk estimation and early-warning decision support is produced by the ML model; this system does not predict the exact time of a GLOF event.",
+        "data_mode": "REAL"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          86.412,
+          27.912
+        ]
+      },
+      "properties": {
+        "lake_id": "GL086412E27912N",
+        "lake_name": "Glacial Lake GL086412E27912N",
+        "region": "Nepal Himalaya",
+        "lake_area_m2": 203000.0,
+        "source_dataset": "canonical",
+        "elevation_m": 4890.0,
+        "distance_to_glacier_km": 2.1,
+        "observation_date": "2026-08-19",
+        "previous_observation_date": "2026-02-24",
+        "satellite_source": "SYNTHETIC (DEMO) - simulated Sentinel-2 style observation",
+        "area_current_m2": 203000.0,
+        "area_previous_m2": 152301.2,
+        "cloud_cover_pct": 2.8,
+        "lake_area_change_m2": 50698.8,
+        "lake_area_change_pct": 33.29,
+        "slope_deg": 6.16,
+        "rainfall_7d_mm": 152.5,
+        "rainfall_30d_mm": 257.5,
+        "temp_7d_c": 13.56,
+        "temp_30d_c": 9.51,
+        "weather_source": "SYNTHETIC (DEMO)",
+        "demo_risk_score": 67.19,
+        "demo_risk_label": "HIGH",
+        "risk_disclaimer": "GIS risk indicator only (DEMO_RISK) \u2014 near-real-time / latest available satellite observation. Not a continuous real-time feed. Final AI-based GLOF risk estimation and early-warning decision support is produced by the ML model; this system does not predict the exact time of a GLOF event.",
+        "data_mode": "REAL"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.211,
+          31.005
+        ]
+      },
+      "properties": {
+        "lake_id": "GL079211E31005N",
+        "lake_name": "Glacial Lake GL079211E31005N",
+        "region": "Himachal Pradesh",
+        "lake_area_m2": 31000.0,
+        "source_dataset": "canonical",
+        "elevation_m": 4650.0,
+        "distance_to_glacier_km": 3.6,
+        "observation_date": "2026-08-17",
+        "previous_observation_date": "2026-02-28",
+        "satellite_source": "SYNTHETIC (DEMO) - simulated Sentinel-2 style observation",
+        "area_current_m2": 31000.0,
+        "area_previous_m2": 26621.1,
+        "cloud_cover_pct": 16.6,
+        "lake_area_change_m2": 4378.9,
+        "lake_area_change_pct": 16.45,
+        "slope_deg": 37.66,
+        "rainfall_7d_mm": 111.3,
+        "rainfall_30d_mm": 363.3,
+        "temp_7d_c": 8.28,
+        "temp_30d_c": 8.91,
+        "weather_source": "SYNTHETIC (DEMO)",
+        "demo_risk_score": 71.12,
+        "demo_risk_label": "HIGH",
+        "risk_disclaimer": "GIS risk indicator only (DEMO_RISK) \u2014 near-real-time / latest available satellite observation. Not a continuous real-time feed. Final AI-based GLOF risk estimation and early-warning decision support is produced by the ML model; this system does not predict the exact time of a GLOF event.",
+        "data_mode": "REAL"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.123,
+          28.004
+        ]
+      },
+      "properties": {
+        "lake_id": "GL088123E28004N",
+        "lake_name": "Glacial Lake GL088123E28004N",
+        "region": "Sikkim",
+        "lake_area_m2": 156000.0,
+        "source_dataset": "canonical",
+        "elevation_m": 4310.0,
+        "distance_to_glacier_km": 0.9,
+        "observation_date": "2026-08-22",
+        "previous_observation_date": "2025-09-09",
+        "satellite_source": "SYNTHETIC (DEMO) - simulated Sentinel-2 style observation",
+        "area_current_m2": 156000.0,
+        "area_previous_m2": 161102.1,
+        "cloud_cover_pct": 8.7,
+        "lake_area_change_m2": -5102.1,
+        "lake_area_change_pct": -3.17,
+        "slope_deg": 5.43,
+        "rainfall_7d_mm": 41.9,
+        "rainfall_30d_mm": 51.4,
+        "temp_7d_c": 1.39,
+        "temp_30d_c": 7.26,
+        "weather_source": "SYNTHETIC (DEMO)",
+        "demo_risk_score": 34.28,
+        "demo_risk_label": "MODERATE",
+        "risk_disclaimer": "GIS risk indicator only (DEMO_RISK) \u2014 near-real-time / latest available satellite observation. Not a continuous real-time feed. Final AI-based GLOF risk estimation and early-warning decision support is produced by the ML model; this system does not predict the exact time of a GLOF event.",
+        "data_mode": "REAL"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          91.234,
+          29.888
+        ]
+      },
+      "properties": {
+        "lake_id": "GL091234E29888N",
+        "lake_name": "Glacial Lake GL091234E29888N",
+        "region": "Tibet",
+        "lake_area_m2": 0.0,
+        "source_dataset": "canonical",
+        "elevation_m": 4700.0,
+        "observation_date": "2026-08-23",
+        "previous_observation_date": "2025-10-06",
+        "satellite_source": "SYNTHETIC (DEMO) - simulated Sentinel-2 style observation",
+        "area_current_m2": 331524.8,
+        "area_previous_m2": 301915.3,
+        "cloud_cover_pct": 8.0,
+        "lake_area_change_m2": 29609.5,
+        "lake_area_change_pct": 9.81,
+        "slope_deg": 42.28,
+        "distance_to_glacier_km": 9.756,
+        "rainfall_7d_mm": 109.6,
+        "rainfall_30d_mm": 80.2,
+        "temp_7d_c": 11.77,
+        "temp_30d_c": -4.08,
+        "weather_source": "SYNTHETIC (DEMO)",
+        "demo_risk_score": 44.29,
+        "demo_risk_label": "MODERATE",
+        "risk_disclaimer": "GIS risk indicator only (DEMO_RISK) \u2014 near-real-time / latest available satellite observation. Not a continuous real-time feed. Final AI-based GLOF risk estimation and early-warning decision support is produced by the ML model; this system does not predict the exact time of a GLOF event.",
+        "data_mode": "REAL"
+      }
+    }
+  ]
+}

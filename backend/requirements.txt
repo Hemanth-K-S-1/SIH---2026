@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pydantic
+python-dotenv
+joblib
+scikit-learn
+pandas
+pymysql
+cryptography
